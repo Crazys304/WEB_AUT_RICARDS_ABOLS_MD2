@@ -1,11 +1,12 @@
 import { AppointPage } from "../pageObjects/appointPage";
-import { HomePage1 } from "../pageObjects/homePage1";
+import { HistoryPage } from "../pageObjects/historyPage";
+import { HomePage } from "../pageObjects/homePage";
 import { LoginPage } from "../pageObjects/loginpage";
 
 describe('MD2', () => {
   context("Make appointment", () => {
     beforeEach(() => {
-      HomePage1.visit();
+      HomePage.visit();
     });
 
     it("Make an Appointment", () => {
@@ -25,6 +26,17 @@ describe('MD2', () => {
       cy.get("#program").should("have.text", "Medicaid");
       cy.get("#visit_date").should("contain", "30");
       cy.get("#comment").should("have.text", "CURA Healthcare Service");
+    });
+
+    it.only("Appointment history", () => {
+      cy.get("#btn-make-appointment").click();
+      LoginPage.nameField.type("John Doe");
+      LoginPage.passField.type("ThisIsNotAPassword");
+      LoginPage.butLog.click();
+      AppointPage.menu.click();
+      AppointPage.menuCheck.should("have.class", "active");
+      AppointPage.menuCheck.contains("History").click();
+      HistoryPage.check.should("contain", "No appointment.");
     });
   });
 });

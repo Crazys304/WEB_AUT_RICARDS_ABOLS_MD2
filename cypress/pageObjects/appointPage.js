@@ -25,4 +25,10 @@ export class AppointPage extends BasePage {
     static get book() {
         return cy.get("#btn-book-appointment");
     }
+    static get menu() {
+        return cy.get("#menu-toggle");
+    }
+    static get menuCheck() {
+        return cy.get("#sidebar-wrapper");
+    }
 }
